@@ -1,0 +1,37 @@
+---
+import { site, footerGroups } from '../data/site';
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-note">{site.description}</p>
+      {footerGroups.map((group) => (
+        <nav aria-label={group.title}>
+          <p class="footer-h">{group.title}</p>
+          <ul>
+            {group.links.map((link) => (
+              <li><a class="u" href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <div>
+        <p class="footer-h">Say hello</p>
+        <ul>
+          <li><a class="u" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a class="u" href="https://github.com" rel="me noopener" target="_blank">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-wm" aria-hidden="true">
+      <div class="footer-mark">BASALT</div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 {site.name}. All rights reserved.</span>
+      <a href="#top" class="u">Back to top</a>
+    </div>
+  </div>
+</footer>

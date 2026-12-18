@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Contact" description="Write to Basalt about Anvil, Kiln, or a client project. We reply within one business day.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="contact-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Contact</p>
+        <Split as="h1" class="display" text="Write to us." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          Questions about Anvil, early access to Kiln, or a project for the studio. A few lines is enough, and we
+          reply within one business day.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" data-liquid="page" data-tone="light">
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <ContactForm />
+      </div>
+      <aside class="contact-aside" data-reveal style="--delay:120ms">
+        <p>Or write to us directly</p>
+        <p><a class="u" href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p class="muted">
+          We read everything ourselves. For security reports, include the page, what you did and what you saw, and we
+          will confirm receipt the same day.
+        </p>
+        <p class="muted">Remote · working across Europe and the Americas</p>
+      </aside>
+    </div>
+  </section>
+</Base>

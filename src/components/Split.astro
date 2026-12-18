@@ -1,0 +1,28 @@
+---
+interface Props {
+  text: string;
+  as?: string;
+  class?: string;
+  id?: string;
+  delay?: number;
+}
+
+const { text, as = 'h1', class: cls = '', id, delay = 0 } = Astro.props;
+const Tag = as;
+
+const tokens: ({ br: true } | { br?: false; word: string; i: number })[] = [];
+let i = 0;
+text.split('\n').forEach((line, li) => {
+  if (li > 0) tokens.push({ br: true });
+  line
+    .split(' ')
+    .filter(Boolean)
+    .forEach((word) => tokens.push({ word, i: i++ }));
+});
+---
+
+<Tag class:list={['split', cls]} id={id} data-reveal style={`--delay:${delay}ms`}>
+  {tokens.map((tok) =>
+    tok.br ? <br /> : <span class="w"><span style={`--i:${tok.i}`}>{tok.word}</span></span>
+  )}
+</Tag>

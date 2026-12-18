@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Wordmark from '../components/Wordmark.astro';
+import CTA from '../components/CTA.astro';
+
+const values = [
+  { title: 'Small on purpose', body: 'A small team means the person who writes your code is the person you talk to. No handoffs, no account managers.' },
+  { title: 'Boring where it counts', body: 'We choose proven infrastructure for the parts you never want to think about, and spend the novelty budget on your product.' },
+  { title: 'Honest about limits', body: 'We say what we do not know and what we have not certified. For regulated audits we bring in a certified partner and say so.' },
+  { title: 'Yours to keep', body: 'Code, infrastructure and documentation are handed over. We are happy to be kept on call, but you never depend on us to deploy.' },
+];
+
+const client = [
+  { title: 'Fixed quotes', body: 'We agree on scope and price before work begins, so nothing is billed by the hour.' },
+  { title: 'Weekly previews', body: 'You get a live link every week, so feedback arrives while it is still cheap to act on.' },
+  { title: 'Direct line', body: 'You talk directly with the person who writes your code.' },
+  { title: 'A clean handover', body: 'We deploy documented code to your platform and hand all of it over.' },
+];
+---
+
+<Base title="About" description="Basalt is a small, founder-led software studio building its own products and a few client platforms.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="about-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>About Basalt</p>
+        <Split as="h1" class="display" text="A small studio that builds its own products." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          Basalt is founder-led. We run it and build its products with a few trusted engineers and designers. Anvil is
+          live, Kiln is in development, and we still take on a few client projects.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band" data-liquid="page" data-tone="dark">
+    <div class="wrap">
+      <p class="label" data-reveal>The mark</p>
+      <Split as="h2" class="h2" text="Work where mistakes are expensive." delay={60} />
+      <p class="lead" data-reveal style="--delay:180ms">
+        We build software where mistakes are expensive: tools that AI agents work through, and business systems with
+        complicated rules. A small error in either costs real time and money.
+      </p>
+      <div style="display:flex; align-items:center; gap:24px; margin-top:40px" data-reveal>
+        <div style="width:56px; color:var(--ink)"><Wordmark /></div>
+        <p class="muted" style="max-width:40ch; font-size:var(--fs-s)">
+          The monogram is drawn on a 5 × 7 lattice of circles: every stroke one circle wide, every corner a circle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-liquid="page" data-tone="light">
+    <div class="wrap">
+      <p class="label" data-reveal>What we believe</p>
+      <Split as="h2" class="h2" text="Few rules, kept well." delay={60} />
+      <div class="value-list">
+        {values.map((value) => (
+          <div data-reveal>
+            <h3>{value.title}</h3>
+            <p>{value.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-liquid="page" data-tone="dark">
+    <div class="wrap">
+      <p class="label" data-reveal>Client work</p>
+      <Split as="h2" class="h2" text="We still take on a few client projects." delay={60} />
+      <div class="value-list">
+        {client.map((item) => (
+          <div data-reveal>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="hero-actions" style="margin-top:36px" data-reveal>
+        <a class="arrow-link" href="/projects">Case studies</a>
+        <a class="arrow-link" href="/pricing">Client pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <CTA title={'Have a project\nin mind?'} />
+</Base>

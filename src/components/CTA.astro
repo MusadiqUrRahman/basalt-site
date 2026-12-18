@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+import Split from './Split.astro';
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const {
+  title = 'Got something\nstill forming?',
+  lead = 'Explore our products, or write to us about a platform or a client project. We reply within one business day.',
+} = Astro.props;
+---
+
+<section class="cta" data-liquid="cta" data-tone="dark" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <Split as="h2" class="cta-title" text={title} />
+      <p class="lead" data-reveal style="--delay:150ms">{lead}</p>
+      <div class="cta-actions" data-reveal style="--delay:250ms">
+        <Button href="/products" label="Explore products" size="l" cta />
+        <a class="cta-mail u" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+    </div>
+    <div class="cta-stage" data-liquid-anchor aria-hidden="true"></div>
+  </div>
+</section>

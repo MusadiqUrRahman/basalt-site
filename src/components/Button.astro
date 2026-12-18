@@ -1,0 +1,37 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  size?: 's' | 'm' | 'l';
+  variant?: 'solid' | 'line';
+  class?: string;
+  type?: 'submit' | 'button';
+  cta?: boolean;
+  arrow?: boolean;
+}
+
+const { label, href, size = 'm', variant = 'solid', class: cls = '', type = 'submit', cta = false, arrow = true } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={['btn', `btn-${variant}`, `btn-${size}`, cls]}
+  href={href}
+  type={href ? undefined : type}
+  data-cta={cta ? 'true' : undefined}
+>
+  <span class="btn-label">
+    <span class="btn-t">{label}</span>
+    <span class="btn-t" aria-hidden="true">{label}</span>
+  </span>
+  {arrow && (
+    <span class="btn-cell" aria-hidden="true">
+      <svg class="btn-arrow" viewBox="0 0 20 20">
+        <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+      </svg>
+      <svg class="btn-arrow" viewBox="0 0 20 20">
+        <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+      </svg>
+    </span>
+  )}
+</Tag>

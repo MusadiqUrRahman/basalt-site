@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+---
+
+<Base title={project.title} description={project.summary}>
+  <header class="case-head" data-liquid="page" data-tone="light">
+    <div class="wrap">
+      <p class="label" data-reveal>Case study · {project.year}</p>
+      <h1 class="display" data-reveal style="--delay:80ms" transition:name={`project-${project.slug}`}>{project.title}</h1>
+      <p class="case-summary" data-reveal style="--delay:200ms">{project.summary}</p>
+      <div class="meta" data-reveal style="--delay:280ms">
+        <div><dt>Role</dt><dd>{project.role}</dd></div>
+        <div><dt>Year</dt><dd>{project.year}</dd></div>
+        <div><dt>Status</dt><dd>{project.status}</dd></div>
+      </div>
+      <div class="kpi-row">
+        {project.kpis.map((kpi) => (
+          <div>
+            <span class="kpi-value">{kpi.value}</span>
+            <span class="kpi-label">{kpi.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+
+  <article class="band" data-liquid="page" data-tone="dark" style="padding-top:0">
+    <div class="wrap">
+      <section class="case-section">
+        <h2>Overview</h2>
+        <p>{project.overview}</p>
+      </section>
+
+      <section class="case-section">
+        <h2>The problem</h2>
+        <p>{project.problem}</p>
+      </section>
+
+      <section class="case-section">
+        <h2>Constraints</h2>
+        <ul class="case-list">
+          {project.constraints.map((c) => <li>{c}</li>)}
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Approach</h2>
+        <p>{project.approach}</p>
+      </section>
+
+      <section class="case-section">
+        <h2>Decisions we made</h2>
+        <div class="decisions">
+          {project.decisions.map((d, i) => (
+            <div class="decision">
+              <h3>{i + 1}. {d.title}</h3>
+              <p>{d.body}</p>
+              {d.considered && (
+                <div class="decision-considered">
+                  <strong>Also considered</strong>
+                  {d.considered.map((c) => <span>· {c}</span>)}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-section">
+        <h2>Stack</h2>
+        <ul class="stack-tags">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </section>
+
+      <section class="case-section">
+        <h2>Under the hood</h2>
+        <p>{project.underTheHood}</p>
+      </section>
+
+      <section class="case-section">
+        <h2>Outcome</h2>
+        <p>{project.outcome}</p>
+      </section>
+
+      <section class="case-section">
+        <h2>What we took away</h2>
+        <ul class="case-list">
+          {project.takeaways.map((t) => <li>{t}</li>)}
+        </ul>
+      </section>
+
+      <div class="next-project">
+        <span>Next project</span>
+        <a href={`/projects/${next.slug}`}>{next.title} →</a>
+      </div>
+    </div>
+  </article>
+
+  <CTA title={'Want results\nlike these?'} />
+</Base>

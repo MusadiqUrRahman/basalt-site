@@ -1,0 +1,72 @@
+---
+interface Props {
+  action?: string;
+  success?: string;
+}
+const {
+  action = '/api/contact',
+  success = 'Thank you. We read everything and reply within one business day.',
+} = Astro.props;
+---
+
+<form class="form" data-form data-success={success} action={action} method="POST">
+  <div class="form-grid">
+    <label class="field">
+      <span>Name</span>
+      <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
+    </label>
+    <label class="field">
+      <span>Email</span>
+      <input type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+    </label>
+  </div>
+  <div class="form-grid">
+    <label class="field">
+      <span>Company (optional)</span>
+      <input type="text" name="company" autocomplete="organization" placeholder="Company" />
+    </label>
+    <label class="field">
+      <span>What is it about?</span>
+      <select name="topic">
+        <option>Anvil</option>
+        <option>Kiln</option>
+        <option>A client project</option>
+        <option>Something else</option>
+      </select>
+    </label>
+  </div>
+  <label class="field">
+    <span>Budget (client projects only)</span>
+    <select name="budget">
+      <option>Under $5,000</option>
+      <option>$5,000 to $15,000</option>
+      <option>$15,000 to $40,000</option>
+      <option>Over $40,000</option>
+      <option>Not sure yet</option>
+    </select>
+  </label>
+  <label class="field">
+    <span>Your message</span>
+    <textarea name="message" required placeholder="A few lines is enough."></textarea>
+  </label>
+  <div class="form-hp" aria-hidden="true">
+    <label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div>
+    <button type="submit" class="btn btn-solid btn-m">
+      <span class="btn-label">
+        <span class="btn-t">Send message</span>
+        <span class="btn-t" aria-hidden="true">Send message</span>
+      </span>
+      <span class="btn-cell" aria-hidden="true">
+        <svg class="btn-arrow" viewBox="0 0 20 20">
+          <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+        <svg class="btn-arrow" viewBox="0 0 20 20">
+          <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+      </span>
+    </button>
+  </div>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>

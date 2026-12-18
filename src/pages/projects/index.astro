@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Split from '../../components/Split.astro';
+import CTA from '../../components/CTA.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base title="Work" description="Case studies from Basalt: platforms, real-time products and the business software underneath them.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="work-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Client work</p>
+        <Split as="h1" class="display" text="Software that holds up in production." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          Platforms, real-time products and the business software underneath them. Each case study shows the problem,
+          the decisions we made and what changed.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band" data-liquid="work" data-tone="dark">
+    <div class="wrap">
+      <ul class="work-list">
+        {projects.map((project, i) => (
+          <li data-reveal style={`--delay:${i * 60}ms`}>
+            <a class="work-row" href={`/projects/${project.slug}`}>
+              <span class="work-year">{project.year}</span>
+              <h2 class="work-title" transition:name={`project-${project.slug}`}>{project.title}</h2>
+              <span class="work-side">
+                <span class="work-metric">{project.metric} <span class="muted">· {project.metricLabel}</span></span>
+                <span>{project.stack.slice(0, 4).join(' · ')}</span>
+              </span>
+              <span class="work-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

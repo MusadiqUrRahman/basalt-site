@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Split from '../../components/Split.astro';
+import CTA from '../../components/CTA.astro';
+import { posts } from '../../data/posts';
+---
+
+<Base title="Journal" description="Field notes on design, security, performance and the engineering decisions behind the software Basalt ships.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="journal-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Journal</p>
+        <Split as="h1" class="display" text="Notes from the workbench." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          Field notes on design, security, performance and the engineering decisions behind the software we ship.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="band" data-liquid="work" data-tone="dark">
+    <div class="wrap">
+      <ul class="post-list">
+        {posts.map((post, i) => (
+          <li data-reveal style={`--delay:${i * 50}ms`}>
+            <a class="post-row" href={`/writing/${post.slug}`}>
+              <span class="post-date">{post.date}</span>
+              <span>
+                <h2 class="post-title">{post.title}</h2>
+                <span class="post-summary" style="display:block">{post.summary}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

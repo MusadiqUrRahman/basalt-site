@@ -1,0 +1,14 @@
+---
+// Dot-grid monogram: every stroke of the B is a circle on a 5 x 7 lattice.
+const rows = ['01110', '01001', '01001', '01110', '01001', '01001', '01110'];
+const dots: { x: number; y: number; i: number }[] = [];
+rows.forEach((row, y) => {
+  [...row].forEach((cell, x) => {
+    if (cell === '1') dots.push({ x: x * 100 + 50, y: y * 100 + 50, i: dots.length });
+  });
+});
+---
+
+<svg viewBox="0 0 500 700" role="img" aria-label="Basalt" xmlns="http://www.w3.org/2000/svg">
+  {dots.map((d) => <circle cx={d.x} cy={d.y} r="38" fill="currentColor" style={`--i:${d.i}`} />)}
+</svg>

@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import CTA from '../components/CTA.astro';
+import { pricingGroups, ongoing, included } from '../data/pricing';
+---
+
+<Base title="Pricing" description="Fixed quotes for client work at Basalt: product builds, AI systems, security reviews and ongoing support.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="pricing-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Client work pricing</p>
+        <Split as="h1" class="display" text="A fixed price, agreed up front." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          We quote every engagement up front from a clear scope. Most projects land within these ranges. Send us the
+          details and we will come back with a firm number.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section data-liquid="page" data-tone="dark">
+    <div class="wrap">
+      {pricingGroups.map((group) => (
+        <div class="price-group">
+          <p class="label" data-reveal>{group.label}</p>
+          <Split as="h2" class="h2" text={group.title} delay={60} />
+          <div class="price-grid">
+            {group.tiers.map((tier) => (
+              <article class="tier" data-reveal>
+                {tier.tag && <span class="tier-tag">{tier.tag}</span>}
+                <h3>{tier.name}</h3>
+                <p class="tier-line">{tier.line}</p>
+                <p class="tier-price">{tier.price}</p>
+                <p class="tier-duration">{tier.duration}</p>
+                <ul>
+                  {tier.features.map((f) => <li>{f}</li>)}
+                </ul>
+                <a class="arrow-link" href="/contact">{tier.cta}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <div class="price-group">
+        <p class="label" data-reveal>Ongoing</p>
+        <Split as="h2" class="h2" text="After launch." delay={60} />
+        <dl class="rate-list">
+          {ongoing.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.price}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="price-group">
+        <p class="label" data-reveal>Every project</p>
+        <Split as="h2" class="h2" text="What is always included." delay={60} />
+        <ul class="included">
+          {included.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="muted" style="margin-top: 28px; max-width: 60ch">
+          Larger platforms are scoped individually. Tell us about yours and we will send a firm quote.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTA title={'Not sure which\nfits?'} lead="Tell us about the project. We will recommend the right scope and send a firm quote within one business day." />
+</Base>

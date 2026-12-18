@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Basalt OG card</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        position: relative;
+        display: grid;
+        align-content: center;
+        padding: 72px 80px;
+        background: #0c0c0c;
+        color: #fbfaf7;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+      .paper {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #efede8;
+      }
+      .blob {
+        position: absolute; right: 90px; top: 50%; width: 360px; height: 360px;
+        translate: 0 -50%;
+        background: radial-gradient(circle at 32% 28%, #6e6a62 0%, #2a2926 22%, #101010 58%, #050505 100%);
+        border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+        box-shadow: 0 0 90px 10px #000 inset, 0 30px 60px #000;
+      }
+      .blob::after {
+        content: ''; position: absolute; inset: 12%;
+        border-radius: 60% 40% 44% 56% / 42% 58% 42% 58%;
+        background: radial-gradient(circle at 30% 25%, #b9b2a4 0%, #6b665c 12%, #171615 48%, #030303 100%);
+        opacity: .85;
+      }
+      .label { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #fbfaf79e; margin-bottom: 26px; }
+      .word { font-size: 148px; font-weight: 600; letter-spacing: -.06em; line-height: .9; }
+      .tag { margin-top: 26px; font-size: 26px; color: #fbfaf79e; letter-spacing: -.01em; }
+      .copy { position: relative; z-index: 1; max-width: 640px; }
+    </style>
+  </head>
+  <body>
+    <div class="copy">
+      <p class="label">Software studio</p>
+      <p class="word">BASALT</p>
+      <p class="tag">Software that holds its shape.</p>
+    </div>
+    <div class="blob"></div>
+    <div class="paper"></div>
+  </body>
+</html>

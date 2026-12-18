@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+import WaitlistForm from '../components/WaitlistForm.astro';
+import CTA from '../components/CTA.astro';
+import { products } from '../data/products';
+
+const anvil = products.find((p) => p.slug === 'anvil')!;
+const kiln = products.find((p) => p.slug === 'kiln')!;
+
+const uses = [
+  { title: 'Plan a feature before it is code', body: 'Ask your agent for the plan first. It posts the flows and the screens, so you review a plan instead of a long diff.' },
+  { title: 'Watch your agents work', body: 'Each change reaches your open board within a second, with the agent name and the reason it gave. Restore the version before if you do not like it.' },
+  { title: 'Map a codebase you just joined', body: 'Ask an agent to map the system, then zoom out from one card until all of it fits on a screen.' },
+  { title: 'Design, document, share', body: 'The screens, the docs and the read-only link you send all come from the same board.' },
+];
+
+const steps = [
+  { title: 'Connect your agent', body: 'Add the Anvil server to your MCP client and sign in. Claude Code, Cursor, VS Code and Claude Desktop are supported.' },
+  { title: 'Ask for a plan', body: '“Plan the billing flow on Anvil before you build it.” The agent posts cards for the parts it intends to change.' },
+  { title: 'Review the board', body: 'Read the plan in the browser, comment on a card or a single line in it, and restore any version you do not want.' },
+  { title: 'Keep building', body: 'Your agent updates the board in the same turn as the code, with a reason for each change, so the next review starts from what is true.' },
+];
+---
+
+<Base title="Products" description="Anvil is a review desk for AI agents, live now. Kiln is in development. Both are designed, built and run by Basalt.">
+  <section class="page-hero" data-liquid="page" data-tone="light" aria-labelledby="products-head">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="label" data-reveal>Products</p>
+        <Split as="h1" class="display" text="Tools for people who ship." delay={100} />
+        <p class="lead" data-reveal style="--delay:300ms">
+          Anvil is live and free to try. Kiln is in development. Both are designed, built and run by the same small team.
+        </p>
+      </div>
+      <div class="page-hero-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="anvil" class="band" data-liquid="products" data-tone="dark" aria-labelledby="anvil-title">
+    <div class="wrap">
+      <p class="label" data-reveal>Anvil · Live</p>
+      <Split as="h2" id="anvil-title" class="h2" text="Review AI work before it ships." delay={60} />
+      <p class="lead" data-reveal style="--delay:200ms">{anvil.body}</p>
+
+      <div class="meta" data-reveal style="--delay:280ms">
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Works with</dt><dd>Claude Code, Cursor, VS Code, Claude Desktop</dd></div>
+        <div><dt>Price</dt><dd>Free for agents, viewers and guests</dd></div>
+      </div>
+
+      <div style="margin-top: clamp(48px, 6vw, 88px)">
+        <h3 class="h3" data-reveal>What people use it for</h3>
+        <div class="value-list">
+          {uses.map((use) => (
+            <div data-reveal>
+              <h3>{use.title}</h3>
+              <p>{use.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div style="margin-top: clamp(48px, 6vw, 88px)">
+        <h3 class="h3" data-reveal>How it works</h3>
+        <ol class="process-list" style="margin-top: 28px">
+          {steps.map((step, i) => (
+            <li data-reveal style={`--delay:${i * 60}ms`}>
+              <span class="process-dot" aria-hidden="true"></span>
+              <h3 class="h3">{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <ul class="tags" style="margin-top: 40px" data-reveal aria-label="Anvil capabilities">
+        <li>MCP</li>
+        <li>Agent review</li>
+        <li>Versioned boards</li>
+        <li>Scoped keys</li>
+        <li>Read-only share links</li>
+        <li>No sign-up to try</li>
+      </ul>
+
+      <div class="hero-actions" style="margin-top: 36px" data-reveal>
+        <Button href="https://anvil.example" label="Try Anvil, no sign-up" />
+        <a class="arrow-link" href="/contact">Ask about Anvil</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kiln" class="band" data-liquid="page" data-tone="light" aria-labelledby="kiln-title">
+    <div class="wrap">
+      <p class="label" data-reveal>Kiln · In development</p>
+      <Split as="h2" id="kiln-title" class="h2" text="Kiln is coming soon." delay={60} />
+      <p class="lead" data-reveal style="--delay:200ms">{kiln.body}</p>
+      <div style="margin-top: 32px" data-reveal>
+        <WaitlistForm />
+      </div>
+    </div>
+  </section>
+
+  <CTA title={'Questions\nabout Anvil?'} lead="Write to us about Anvil, early access to Kiln or anything else. We reply within one business day." />
+</Base>

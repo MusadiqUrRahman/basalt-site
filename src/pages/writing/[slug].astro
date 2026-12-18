@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import CTA from '../../components/CTA.astro';
+import { posts } from '../../data/posts';
+
+export function getStaticPaths() {
+  return posts.map((post, i) => ({
+    params: { slug: post.slug },
+    props: { post, next: posts[(i + 1) % posts.length] },
+  }));
+}
+
+const { post, next } = Astro.props;
+---
+
+<Base title={post.title} description={post.summary}>
+  <header class="article-head" data-liquid="page" data-tone="light">
+    <div class="wrap">
+      <p class="article-meta" data-reveal>
+        <a href="/writing" class="u">Journal</a>
+        <span>·</span>
+        <span>{post.date}</span>
+      </p>
+      <h1 class="display" data-reveal style="--delay:80ms">{post.title}</h1>
+      <p class="case-summary" data-reveal style="--delay:180ms">{post.summary}</p>
+      <ul class="tags" style="margin-top: 24px" data-reveal aria-label="Topics">
+        {post.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </div>
+  </header>
+
+  <section class="article-body" data-liquid="page" data-tone="dark">
+    <div class="wrap">
+      <div class="prose">
+        {post.blocks.map((block) => {
+          if (block.type === 'h') return <h2>{block.text}</h2>;
+          if (block.type === 'ul') return <ul>{block.items.map((item) => <li>{item}</li>)}</ul>;
+          if (block.type === 'quote') return <blockquote><p>{block.text}</p></blockquote>;
+          return <p>{block.text}</p>;
+        })}
+      </div>
+
+      <div class="article-foot" style="margin-top: clamp(48px, 6vw, 80px)">
+        <a class="arrow-link" href="/writing">All journal entries</a>
+        <a class="arrow-link" href={`/writing/${next.slug}`}>Next: {next.title}</a>
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

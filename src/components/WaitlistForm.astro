@@ -1,0 +1,42 @@
+---
+interface Props {
+  action?: string;
+  label?: string;
+  placeholder?: string;
+  success?: string;
+}
+const {
+  action = '/api/contact',
+  label = 'Notify me',
+  placeholder = 'you@company.com',
+  success = 'You are on the list. We will email you when Kiln opens.',
+} = Astro.props;
+---
+
+<form class="waitlist" data-form data-success={success} action={action} method="POST">
+  <div class="wl-row">
+    <label class="wl-field">
+      <span class="sr-only">Your email</span>
+      <input type="email" name="email" required autocomplete="email" placeholder={placeholder} />
+    </label>
+    <button type="submit" class="btn btn-solid btn-m">
+      <span class="btn-label">
+        <span class="btn-t">{label}</span>
+        <span class="btn-t" aria-hidden="true">{label}</span>
+      </span>
+      <span class="btn-cell" aria-hidden="true">
+        <svg class="btn-arrow" viewBox="0 0 20 20">
+          <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+        <svg class="btn-arrow" viewBox="0 0 20 20">
+          <path d="M3.5 10h12.5M11 4.8 16.2 10 11 15.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" />
+        </svg>
+      </span>
+    </button>
+  </div>
+  <input type="hidden" name="name" value="Kiln waitlist" />
+  <div class="form-hp" aria-hidden="true">
+    <label>Leave empty <input name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <p class="wl-status" data-status role="status" aria-live="polite"></p>
+</form>

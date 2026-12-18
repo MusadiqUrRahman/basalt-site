@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import Button from './Button.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="/" aria-label="Basalt, home">
+      <Wordmark />
+      <span>Basalt</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <ul>
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <Button href="/products#anvil" label="Try Anvil" size="s" class="nav-cta" />
+    <button class="nav-menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+      <span class="nav-menu-label">Menu</span>
+      <span class="nav-menu-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>

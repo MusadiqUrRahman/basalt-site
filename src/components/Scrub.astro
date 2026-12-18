@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+  class?: string;
+}
+const { text, class: cls = '' } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<p class:list={['scrub', cls]} style={`--n:${words.length}`}>
+  {words.map((word, i) => <span class="sw" style={`--i:${i}`}>{word} </span>)}
+</p>

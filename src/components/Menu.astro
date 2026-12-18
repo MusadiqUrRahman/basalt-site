@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const links = [{ label: 'Home', href: '/' }, ...site.nav];
+---
+
+<div class="menu" id="menu">
+  <nav class="wrap menu-in" aria-label="Mobile">
+    <ul>
+      {links.map((item, i) => (
+        <li style={`--i:${i}`}>
+          <a href={item.href} data-menu-close>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="menu-foot">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <span>Software studio</span>
+    </p>
+  </nav>
+</div>

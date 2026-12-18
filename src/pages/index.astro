@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import Button from '../components/Button.astro';
+import Scrub from '../components/Scrub.astro';
+import WaitlistForm from '../components/WaitlistForm.astro';
+import CTA from '../components/CTA.astro';
+import { products } from '../data/products';
+import { projects } from '../data/projects';
+import { voices } from '../data/testimonials';
+
+const services = [
+  {
+    name: 'Shape it',
+    line: 'While change is still cheap.',
+    body: 'We start with the workflow, not the stack. A short discovery, a fixed quote and a running prototype in the first week, so the shape is decided with real feedback.',
+    tags: ['Discovery', 'Scope', 'Prototype', 'Fixed quote'],
+  },
+  {
+    name: 'Prove it',
+    line: 'Small slices, every week.',
+    body: 'Each week ships a preview link: something you can click, not a status report. When time is tight we cut scope before quality.',
+    tags: ['Weekly previews', 'Iterations', 'Demo', 'Feedback'],
+  },
+  {
+    name: 'Harden it',
+    line: 'Tested the way attackers test.',
+    body: 'Auth, permissions, input handling and dependencies get reviewed before launch. Our security practice comes from bug bounty work, so we look for what someone would actually exploit.',
+    tags: ['Threat model', 'Audits', 'Headers', 'Rate limits'],
+  },
+  {
+    name: 'Hand it over',
+    line: 'Yours, documented, on your platform.',
+    body: 'We deploy, write the docs and hand over the code and the infrastructure. Then we stay reachable while things settle.',
+    tags: ['Docs', 'Deploy', 'Handover', 'Support'],
+  },
+];
+
+const mainVoice = voices.find((v) => v.main) ?? voices[0];
+const smallVoices = voices.filter((v) => !v.main);
+---
+
+<Base title="Software studio" description="Basalt designs, builds and runs software products. Anvil is live, Kiln is in development, and we take on a few client platforms each year.">
+  <!-- Hero -->
+  <section class="hero" data-liquid="hero" data-tone="light" aria-labelledby="hero-title">
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <p class="label" data-reveal>Software studio</p>
+        <Split as="h1" class="hero-title" text={'Ideas in motion,\nsystems that hold.'} delay={120} />
+        <p class="lead" data-reveal style="--delay:380ms">
+          Basalt designs, builds and runs software. Anvil, our first product, gives AI agents a review desk before
+          their work ships. Kiln is in development.
+        </p>
+        <div class="hero-actions" data-reveal style="--delay:480ms">
+          <Button href="/products#anvil" label="Try Anvil" cta />
+          <a class="arrow-link" href="#work">See our work</a>
+        </div>
+      </div>
+      <div class="hero-stage" data-liquid-anchor aria-hidden="true"></div>
+      <div class="hero-wm" data-reveal aria-hidden="true">BASALT</div>
+      <div class="hero-foot" data-reveal style="--delay:700ms">
+        <span>Anvil is live · Kiln is in development</span>
+        <span class="hero-scroll" aria-hidden="true">Scroll <i></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="band products" data-liquid="products" data-tone="dark" aria-labelledby="products-title">
+    <div class="wrap products-in">
+      <div class="products-copy">
+        <p class="label" data-reveal>Products</p>
+        <Split as="h2" class="h2" text="Software we build and run ourselves." delay={80} />
+        <ul class="plist">
+          {products.map((product, i) => (
+            <li class="pcard" data-reveal style={`--delay:${120 + i * 90}ms`}>
+              <div class="pcard-top">
+                <h3 class="pcard-name">{product.name}</h3>
+                <span class:list={['pcard-status', product.status === 'Live' && 'live']}>{product.status}</span>
+              </div>
+              <p class="pcard-line">{product.line}</p>
+              <p class="pcard-body">{product.body}</p>
+              {product.slug === 'anvil' ? (
+                <div class="pcard-actions">
+                  <Button href="/products#anvil" label="Explore Anvil" />
+                  <a class="arrow-link" href="/products">How it works</a>
+                </div>
+              ) : (
+                <WaitlistForm />
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="products-stage" data-liquid-anchor aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- How we build (sticky steps) -->
+  <section id="how" class="services" data-liquid="services" data-tone="light" data-track data-steps="4" data-step="0" aria-labelledby="svc-title">
+    <div class="sticky">
+      <div class="wrap services-in">
+        <header class="svc-head">
+          <p class="label" data-reveal>How we build</p>
+          <h2 id="svc-title" class="h2" data-reveal>How we build.</h2>
+        </header>
+        <ol class="svc-list">
+          {services.map((service, i) => (
+            <li class="svc-item" data-k={i}>
+              <h3 class="svc-name">{service.name}</h3>
+              <div class="svc-more">
+                <div>
+                  <p class="svc-line">{service.line}</p>
+                  <p class="svc-body">{service.body}</p>
+                  <ul class="tags" aria-label={`${service.name}: topics`}>
+                    {service.tags.map((tag) => <li>{tag}</li>)}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <div class="svc-stage" data-liquid-anchor aria-hidden="true"></div>
+        <div class="svc-dots" aria-hidden="true">
+          {services.map((_, i) => <i data-k={i}></i>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifesto -->
+  <section class="manifesto" data-liquid="merge" data-tone="dark" data-track aria-label="Our approach">
+    <div class="sticky">
+      <div class="wrap manifesto-in">
+        <p class="label">Our approach</p>
+        <Scrub text="Every project starts soft: a problem still argued about, a process held together by spreadsheets, an idea that only makes sense in someone's head. We shape it while change is cheap, then set it into software solid enough to lean on." />
+        <div class="manifesto-stage" data-liquid-anchor aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The mark -->
+  <section class="mark" data-liquid="wordmark" data-tone="light" data-track aria-labelledby="mark-title">
+    <div class="sticky" data-liquid-anchor>
+      <div class="wrap mark-in">
+        <div class="mark-copy">
+          <p class="label">The mark</p>
+          <h2 id="mark-title" class="h2">Strict grid,<br />soft edges.</h2>
+        </div>
+        <p class="mark-note">
+          Our monogram is drawn on a 5 × 7 lattice of circles. Every stroke is one circle wide, and every corner is a
+          circle, so the mark stays legible from a favicon to a building sign.
+        </p>
+        <ol class="mark-steps" aria-hidden="true">
+          <li>Pour</li>
+          <li>Set</li>
+          <li>Stand</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="band work" data-liquid="work" data-tone="dark" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label" data-reveal>Client work</p>
+        <Split as="h2" class="h2" text="Built to keep working." delay={60} />
+        <a class="arrow-link" href="/projects" data-reveal>All work</a>
+      </div>
+      <ul class="work-list">
+        {projects.map((project, i) => (
+          <li data-reveal style={`--delay:${i * 60}ms`}>
+            <a class="work-row" href={`/projects/${project.slug}`}>
+              <span class="work-year">{project.year}</span>
+              <h3 class="work-title" transition:name={`project-${project.slug}`}>{project.title}</h3>
+              <span class="work-side">
+                <span class="work-metric">{project.metric} <span class="muted">· {project.metricLabel}</span></span>
+                <span>{project.stack.slice(0, 4).join(' · ')}</span>
+              </span>
+              <span class="work-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="band process" data-liquid="aside" data-tone="light" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label" data-reveal>How we work</p>
+        <Split as="h2" class="h2" text="Fixed quotes and weekly previews." delay={60} />
+      </div>
+      <ol class="process-list">
+        <li data-reveal style="--delay:0ms">
+          <span class="process-dot" aria-hidden="true"></span>
+          <h3 class="h3">Discovery</h3>
+          <p>We map your goals, constraints and timeline in one conversation, then send a fixed quote. The price we quote is the price you pay.</p>
+        </li>
+        <li data-reveal style="--delay:90ms">
+          <span class="process-dot" aria-hidden="true"></span>
+          <h3 class="h3">Build</h3>
+          <p>We work in short iterations and send a preview link every week, so you steer the work while changes are still cheap.</p>
+        </li>
+        <li data-reveal style="--delay:180ms">
+          <span class="process-dot" aria-hidden="true"></span>
+          <h3 class="h3">Launch</h3>
+          <p>We ship, write the documentation and hand over the code and the infrastructure, which are yours. Then we stay on call while things settle.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section class="band voices" data-liquid="quotes" data-tone="dark" aria-labelledby="voices-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label" data-reveal>Kind words</p>
+        <h2 id="voices-title" class="sr-only">What clients say</h2>
+      </div>
+      <figure class="voice-main" data-reveal>
+        <blockquote><p>{mainVoice.quote}</p></blockquote>
+        <figcaption><strong>{mainVoice.name}</strong><span class="muted"> · {mainVoice.detail}</span></figcaption>
+      </figure>
+      <ul class="voice-list">
+        {smallVoices.map((voice, i) => (
+          <li data-reveal style={`--delay:${i * 90}ms`}>
+            <figure>
+              <blockquote><p>{voice.quote}</p></blockquote>
+              <figcaption><strong>{voice.name}</strong>{voice.detail && <span class="muted">{voice.detail}</span>}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CTA />
+</Base>
