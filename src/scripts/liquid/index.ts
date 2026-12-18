@@ -140,6 +140,9 @@ function bootForms() {
           headers: { accept: 'application/json' },
         });
         const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+        if (res.status === 404 || res.status === 405) {
+          throw new Error('The form is not available on this static deployment. Write to hello@basalt.studio instead.');
+        }
         if (!res.ok || body.ok === false) throw new Error(body.error || 'Something went wrong.');
         form.classList.add('sent');
         if (status) status.textContent = success;
